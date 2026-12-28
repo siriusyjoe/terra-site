@@ -1,0 +1,214 @@
+{
+  "planet": "TERRA",
+  "epochIso": "2026-12-07",
+  "updatedAt": 1798467242308,
+  "beacons": {
+    "2026-12-07": {
+      "iso": "2026-12-07",
+      "pulseHex": "be9c6df4d58de7a0",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 2.0",
+      "solarWindKmS": null,
+      "geomagKp": 2,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-08": {
+      "iso": "2026-12-08",
+      "pulseHex": "70ece0cc47463766",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.4",
+      "solarWindKmS": null,
+      "geomagKp": 1.4,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-09": {
+      "iso": "2026-12-09",
+      "pulseHex": "f1f2a597ace9d353",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.8",
+      "solarWindKmS": null,
+      "geomagKp": 1.8,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-10": {
+      "iso": "2026-12-10",
+      "pulseHex": "82a7f619543ad102",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.7",
+      "solarWindKmS": null,
+      "geomagKp": 1.7,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-11": {
+      "iso": "2026-12-11",
+      "pulseHex": "0d3adf2f9ea1c86d",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 2.0",
+      "solarWindKmS": null,
+      "geomagKp": 2,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-12": {
+      "iso": "2026-12-12",
+      "pulseHex": "bdff36268a3a4c61",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.8",
+      "solarWindKmS": null,
+      "geomagKp": 1.8,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-13": {
+      "iso": "2026-12-13",
+      "pulseHex": "85a4523f92fee101",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 0.5",
+      "solarWindKmS": null,
+      "geomagKp": 0.5,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-14": {
+      "iso": "2026-12-14",
+      "pulseHex": "9d337d9daf73f7a3",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 2.5",
+      "solarWindKmS": null,
+      "geomagKp": 2.5,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-15": {
+      "iso": "2026-12-15",
+      "pulseHex": "2f1074748a6b1e28",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 2.7",
+      "solarWindKmS": null,
+      "geomagKp": 2.7,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-16": {
+      "iso": "2026-12-16",
+      "pulseHex": "688b85f6ced93b8a",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.9",
+      "solarWindKmS": null,
+      "geomagKp": 1.9,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-17": {
+      "iso": "2026-12-17",
+      "pulseHex": "889e206fce86ebd7",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.4",
+      "solarWindKmS": null,
+      "geomagKp": 1.4,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-18": {
+      "iso": "2026-12-18",
+      "pulseHex": "dabc4d3dfec1b356",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 0.8",
+      "solarWindKmS": null,
+      "geomagKp": 0.8,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-19": {
+      "iso": "2026-12-19",
+      "pulseHex": "39a1d7a58faf4466",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.3",
+      "solarWindKmS": null,
+      "geomagKp": 1.3,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-20": {
+      "iso": "2026-12-20",
+      "pulseHex": "061d24d9b393f824",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.3",
+      "solarWindKmS": null,
+      "geomagKp": 1.3,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-21": {
+      "iso": "2026-12-21",
+      "pulseHex": "3071d4125f65fad0",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.8",
+      "solarWindKmS": null,
+      "geomagKp": 1.8,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-22": {
+      "iso": "2026-12-22",
+      "pulseHex": "fb0011cb9fa8dbee",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 0.6",
+      "solarWindKmS": null,
+      "geomagKp": 0.6,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-23": {
+      "iso": "2026-12-23",
+      "pulseHex": "a15ab9d7b611577d",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 2.5",
+      "solarWindKmS": null,
+      "geomagKp": 2.5,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-24": {
+      "iso": "2026-12-24",
+      "pulseHex": "2a3f49eefaf6eae5",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 4.8",
+      "solarWindKmS": null,
+      "geomagKp": 4.8,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-25": {
+      "iso": "2026-12-25",
+      "pulseHex": "ddfe9c504d043e38",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 2.8",
+      "solarWindKmS": null,
+      "geomagKp": 2.8,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-26": {
+      "iso": "2026-12-26",
+      "pulseHex": "a3db601d6be268be",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.3",
+      "solarWindKmS": null,
+      "geomagKp": 1.3,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-27": {
+      "iso": "2026-12-27",
+      "pulseHex": "679aff194d4cf25d",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.4",
+      "solarWindKmS": null,
+      "geomagKp": 1.4,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-28": {
+      "iso": "2026-12-28",
+      "pulseHex": "bb616a8ddf34f1a2",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 1.1",
+      "solarWindKmS": null,
+      "geomagKp": 1.1,
+      "capturedAt": 1798467242308
+    },
+    "2026-12-29": {
+      "iso": "2026-12-29",
+      "pulseHex": "1b703f00572a2370",
+      "source": "local-fallback",
+      "summary": "离线模拟脉冲（待连接太阳风信标）",
+      "solarWindKmS": null,
+      "geomagKp": null,
+      "capturedAt": 1798467242308
+    }
+  }
+}

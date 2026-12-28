@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0D16'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F4EFEA' stroke-width='2.5' stroke-opacity='0.85'/%3E%3Ccircle cx='44' cy='20' r='3.5' fill='%23F4EFEA'/%3E%3C/svg%3E" />
+  <title>地球日·星印</title>
+  <script type="module" crossorigin src="/terra-site/assets/index-D0PXMi4y.js"></script>
+  <link rel="stylesheet" crossorigin href="/terra-site/assets/index-Bt79i68b.css">
+</head>
+<body class="antialiased select-none">
+
+  <!-- ONE SINGLE UNIFIED 3D TIME-FIELD CANVAS -->
+  <canvas id="stage" class="fixed inset-0 w-full h-full block"></canvas>
+
+  <!-- FUTURE UNCOLLAPSED VEIL -->
+  <div id="futureVeil" class="hidden fixed inset-0 z-20 flex flex-col items-center justify-center p-6 text-center bg-[#0A0C15]/75 backdrop-blur-[4px]">
+    <div class="max-w-sm space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full border border-dashed border-[#F4EFEA]/25 flex items-center justify-center">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#F4EFEA]/50"></span>
+      </div>
+      <div class="font-human text-base tracking-[0.26em] text-[#F4EFEA]">该地球日尚未抵达你的时区</div>
+      <p id="futureText" class="text-xs text-[#B6ADBE] leading-relaxed">
+        这一天的太阳风与地磁脉冲尚未诞生，明日星印仍留作未知空白。
+      </p>
+      <div class="flex items-center justify-center gap-2.5 pt-1">
+        <button id="btnFutureToday" type="button" class="px-4 py-2 rounded-full text-xs font-medium bg-[#F4EFEA] text-[#0B0D16] hover:bg-white transition-colors">
+          回到当下
+        </button>
+        <button id="btnFutureSim" type="button" class="hidden px-4 py-2 rounded-full text-xs sanctuary-chip text-[#D6CEDC]">
+          预览这一天
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP MINIMAL NAVIGATION -->
+  <header class="fixed top-0 inset-x-0 z-40 px-3 sm:px-7 py-3 sm:py-4 flex items-center justify-between gap-2 pointer-events-none">
+
+    <div class="flex items-center gap-1.5 sm:gap-2.5 pointer-events-auto min-w-0">
+      <!-- Isomorphic 2D Seal + TERRA Planetary Horizon Trigger -->
+      <div class="relative">
+        <button id="btnSealPop" type="button" title="查看地球日与星印详情" class="instrument-mark rounded-full pl-1.5 pr-2.5 sm:pl-2 sm:pr-3 py-1 flex items-center gap-1.5 sm:gap-2">
+          <span id="topSeal" class="w-6 h-6 flex items-center justify-center shrink-0"></span>
+          <span class="hidden lg:inline text-xs tracking-[0.16em] text-[#F4EFEA]">地球日·星印</span>
+          <span class="hidden lg:inline text-[#F4EFEA]/25 text-xs">·</span>
+          <span class="font-tech text-xs text-[#C7BECD] tracking-wider">TERRA</span>
+        </button>
+
+        <!-- Zoomable Planetary Horizon Popover -->
+        <div id="sealPopover" class="pop-anim pop-hidden absolute left-0 top-[calc(100%+10px)] w-[312px] sm:w-[356px] max-h-[82vh] overflow-y-auto sanctuary-glass rounded-2xl p-4 text-xs space-y-3 z-50 shadow-2xl">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="popSealBig" class="w-12 h-12 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0"></div>
+              <div class="space-y-0.5">
+                <div class="font-medium text-[#F4EFEA] tracking-wide">地球日</div>
+                <div id="popSubDate" class="font-tech text-[#B6ADBE]">2026.12.14</div>
+              </div>
+            </div>
+            <button id="btnClosePop" type="button" aria-label="关闭印记说明" class="text-[#B6ADBE] hover:text-white px-1">✕</button>
+          </div>
+
+          <div class="space-y-1.5 text-[#D4CCD9] leading-relaxed">
+            <p>
+              每日获取唯一且随机的地球<button type="button" data-term="pulse" class="term-hint underline decoration-dotted decoration-white/35 underline-offset-4 text-[#F4EFEA] hover:decoration-white transition-colors">时间脉冲</button>信号，经<button type="button" data-term="gold" class="term-hint underline decoration-dotted decoration-white/35 underline-offset-4 text-[#F4EFEA] hover:decoration-white transition-colors">黄金角光谱</button>与<button type="button" data-term="harmonic" class="term-hint underline decoration-dotted decoration-white/35 underline-offset-4 text-[#F4EFEA] hover:decoration-white transition-colors">空间谐振</button>，生成永不重复的立体星印；左上角为星印平面投影。
+            </p>
+            <p class="text-[#B6ADBE]">
+              随地球自转，自东向西依次点亮时区，每个星印动态运行<button type="button" data-term="hours48" class="term-hint underline decoration-dotted decoration-white/35 underline-offset-4 text-[#EAE4EC] hover:decoration-white transition-colors"> 48 小时</button>。
+            </p>
+            <p id="popTermNote" class="hidden pt-1 text-[11px] text-[#B6ADBE]/90 border-l border-white/20 pl-2.5 leading-relaxed"></p>
+          </div>
+
+          <!-- Unified Polar 48h Meridian Dial × Sigil Genesis Micro-Chain -->
+          <div class="rounded-2xl bg-white/[0.025] border border-white/[0.07] p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <span class="inline-flex items-center gap-1.5 min-w-0">
+                <span id="popHorizonDot" class="w-1.5 h-1.5 rounded-full bg-[#F4EFEA]/80 shrink-0"></span>
+                <span id="popTermHeadline" class="tracking-[0.08em] text-[#F4EFEA]">自转点亮中</span>
+              </span>
+              <span id="popTermRem" class="font-tech tabular-nums text-[#C7BECD]">—</span>
+            </div>
+
+            <div class="flex items-center gap-3.5">
+              <!-- Left: North-Pole 48h Planetary Meridian Dial -->
+              <div id="popHorizonSvg" class="w-[114px] h-[114px] shrink-0 flex items-center justify-center"></div>
+
+              <!-- Right: 3-Step Sigil Genesis Chain (脉冲 → 光谱 → 骨相) -->
+              <div class="flex-1 min-w-0 relative pl-3 border-l border-white/15 space-y-2.5">
+                <div class="relative">
+                  <span class="absolute -left-[15.5px] top-[5px] w-1.5 h-1.5 rounded-full bg-[#C7BECD]/75 ring-2 ring-[#0E101B]"></span>
+                  <div class="text-[10px] tracking-[0.12em] text-[#8E8599]">① 时间脉冲</div>
+                  <div id="popPulseSource" class="font-tech text-[11px] text-[#D4CCD9] leading-snug break-words">—</div>
+                </div>
+                <div class="relative">
+                  <span id="popSpecNode" class="absolute -left-[15.5px] top-[5px] w-1.5 h-1.5 rounded-full bg-[#F4EFEA] ring-2 ring-[#0E101B]"></span>
+                  <div class="text-[10px] tracking-[0.12em] text-[#8E8599]">② 黄金光谱</div>
+                  <div class="flex items-center gap-1.5 pt-0.5">
+                    <span id="popSpecDotA" class="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"></span>
+                    <span id="popSpecDotB" class="w-2.5 h-2.5 rounded-full border border-white/20 shrink-0"></span>
+                    <span id="popSpectrumVal" class="font-tech text-[11px] text-[#D4CCD9] tabular-nums">—</span>
+                  </div>
+                </div>
+                <div class="relative">
+                  <span class="absolute -left-[15.5px] top-[5px] w-1.5 h-1.5 rounded-full bg-[#F4EFEA]/85 ring-2 ring-[#0E101B]"></span>
+                  <div class="text-[10px] tracking-[0.12em] text-[#8E8599]">③ 空间谐振</div>
+                  <div id="popBone" class="font-tech text-[11px] text-[#F4EFEA] leading-snug">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 font-tech text-[11px] text-[#8E8599]">
+              <span id="popLocalTz" class="text-[#C7BECD]">—</span>
+              <span id="popPhaseTag">第 1 圈 · 展开</span>
+            </div>
+          </div>
+
+          <div class="pt-1.5 flex items-center justify-between gap-2 font-tech text-[#A89FB2]">
+            <span>我的光结</span>
+            <span id="popOfferState" class="text-[#C7BECD]">尚未寄出</span>
+          </div>
+
+          <!-- Commemorative Snapshot Export -->
+          <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+            <button id="btnOpenPoster" type="button" class="sanctuary-chip flex-1 py-1.5 rounded-full text-xs text-[#EAE4EC] hover:text-white">
+              快照
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scale Switch: 当下 ↔ 过往 -->
+      <div class="instrument-mark rounded-full p-0.5 flex items-center text-xs shrink-0">
+        <button id="modeDay" type="button" class="px-2.5 sm:px-3 py-1 rounded-full transition-colors">当下</button>
+        <button id="modeHorizon" type="button" class="px-2.5 sm:px-3 py-1 rounded-full transition-colors">过往</button>
+      </div>
+
+      <!-- Desktop Date Stepper -->
+      <div id="deskDateNav" class="instrument-mark rounded-full px-2 py-1 hidden md:flex items-center gap-1 text-xs font-tech text-[#C7BECD]">
+        <button id="btnPrev" type="button" title="前一日 (←)" class="px-1.5 py-0.5 rounded-full hover:bg-white/10">←</button>
+        <input id="dateInput" type="date" min="2026-12-07" aria-label="选择日期" class="bg-transparent text-xs font-tech text-[#F4EFEA] focus:outline-none px-1 w-[114px]" />
+        <button id="btnNext" type="button" title="后一日 (→)" class="px-1.5 py-0.5 rounded-full hover:bg-white/10">→</button>
+        <span class="text-white/15">|</span>
+        <button id="btnToday" type="button" class="px-1.5 py-0.5 rounded-full hover:bg-white/10">今</button>
+        <button id="btnTomorrow" type="button" class="px-1.5 py-0.5 rounded-full text-[#9B91A6] hover:text-white hover:bg-white/10">明</button>
+      </div>
+    </div>
+
+    <!-- Right: Mobile Date Stepper + Quiet Global Co-Presence Mark + Reset -->
+    <div class="flex items-center gap-1.5 sm:gap-2 pointer-events-auto shrink-0">
+      <div id="mobDateNav" class="instrument-mark rounded-full px-1.5 py-1 flex md:hidden items-center gap-0.5 text-xs font-tech text-[#C7BECD]">
+        <button id="btnMobPrev" type="button" aria-label="前一日" class="px-1 py-0.5 rounded-full hover:bg-white/10">←</button>
+        <span id="mobDateLabel" class="text-[11px] text-[#EAE4EC] px-0.5">12.14</span>
+        <button id="btnMobNext" type="button" aria-label="后一日" class="px-1 py-0.5 rounded-full hover:bg-white/10">→</button>
+        <button id="btnMobTomorrow" type="button" aria-label="明日" class="px-1 py-0.5 rounded-full text-[#9B91A6] hover:text-white">明</button>
+      </div>
+      <button id="btnGlobalPulse" type="button" title="查看此日地球流转与全球光结" class="hidden sm:flex instrument-mark rounded-full px-3 py-1.5 items-center gap-1.5 text-xs text-[#D6CEDC]">
+        <span id="liveBreathDot" class="w-1.5 h-1.5 rounded-full bg-[#EAE4EC]/80 transition-transform duration-700"></span>
+        <span id="topGlobalCount" class="font-tech">0 人发出光结</span>
+      </button>
+      <div class="relative">
+        <button id="btnSound" type="button" title="同源谐波泛音" aria-label="同源谐波泛音设置" class="instrument-mark rounded-full w-7 h-7 flex items-center justify-center text-xs text-[#C7BECD] hover:text-white transition-colors">
+          ♪
+        </button>
+        <div id="soundPopover" class="pop-anim pop-hidden absolute right-0 top-[calc(100%+10px)] w-[264px] sanctuary-glass rounded-2xl p-3.5 text-xs space-y-2.5 z-50 shadow-2xl">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-medium text-[#F4EFEA] tracking-wide">同源谐波泛音</span>
+            <button id="btnCloseSoundPop" type="button" aria-label="关闭声音说明" class="text-[#B6ADBE] hover:text-white px-1">✕</button>
+          </div>
+          <p class="text-[#C7BECD] leading-relaxed">
+            由今日光谱、三维骨相与太阳风/地磁脉动实时合成，零外部音频；在光结落轨与跨时区共振时轻响。
+          </p>
+          <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
+            <button id="btnToggleSound" type="button" class="sanctuary-chip flex-1 py-1.5 rounded-full text-xs text-[#EAE4EC] hover:text-white">
+              声音：已开启
+            </button>
+            <button id="btnPreviewSound" type="button" class="sanctuary-chip px-3 py-1.5 rounded-full text-xs text-[#C7BECD] hover:text-white whitespace-nowrap">
+              轻听一声
+            </button>
+          </div>
+        </div>
+      </div>
+      <button id="btnZoomReset" type="button" title="双击画布或点击回到主视界" class="hidden instrument-mark rounded-full px-2.5 py-1.5 font-tech text-xs text-[#D6CEDC] hover:text-white">
+        回到主视界
+      </button>
+    </div>
+  </header>
+
+  <!-- FLOATING HOVER TOOLTIP -->
+  <div id="hoverTip" class="hidden pointer-events-none fixed z-30 sanctuary-glass rounded-full px-3 py-1 text-xs font-tech text-[#EAE4EC] shadow-xl -translate-x-1/2 -translate-y-full whitespace-nowrap"></div>
+
+  <!-- FULL MESSAGE READER MODAL -->
+  <div id="msgModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0C15]/55 backdrop-blur-[4px]">
+    <div class="sanctuary-glass rounded-2xl p-5 w-full max-w-md space-y-3.5 shadow-2xl">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="modalDot" class="w-2.5 h-2.5 rounded-full"></span>
+          <span id="modalDate" class="font-tech text-xs text-[#C7BECD]">—</span>
+        </div>
+        <button id="btnCloseModal" type="button" class="text-xs text-[#B6ADBE] hover:text-white px-1.5 py-0.5">✕</button>
+      </div>
+      <p id="modalBody" class="font-human text-sm text-[#F4EFEA] leading-relaxed whitespace-pre-wrap max-h-60 overflow-y-auto select-text"></p>
+      <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-3 text-xs text-[#A89FB2]">
+        <span id="modalMeta">—</span>
+        <div class="flex items-center gap-3 shrink-0">
+          <button id="btnModalWithdraw" type="button" class="hidden text-[#B6ADBE] hover:text-[#F3B6B6] transition-colors">撤回</button>
+          <button id="btnModalPoster" type="button" class="text-[#D6CEDC] hover:text-white underline underline-offset-4">导出快照</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLICE 4: MEMORY BACKUP / RESTORE MODAL -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0C15]/60 backdrop-blur-[4px]">
+    <div class="sanctuary-glass rounded-2xl p-5 w-full max-w-md space-y-4 shadow-2xl text-xs">
+      <div class="flex items-center justify-between">
+        <div class="font-medium text-sm text-[#F4EFEA] tracking-wide">本机记忆备份与迁移</div>
+        <button id="btnCloseBackup" type="button" class="text-[#B6ADBE] hover:text-white px-1.5 py-0.5">✕</button>
+      </div>
+      <p class="text-[#C7BECD] leading-relaxed">
+        私存寄语仅保存在当前设备。你可以随时导出完整备份文件（含历史光结与匿名身份密钥），在新设备上导入即可无缝还原整条时间长河。
+      </p>
+      <div id="backupStats" class="font-tech text-[#A89FB2] rounded-xl bg-white/[0.03] border border-white/[0.07] p-3"></div>
+      <div class="flex items-center gap-2.5">
+        <button id="btnExportJson" type="button" class="flex-1 py-2 rounded-full bg-[#F4EFEA] text-[#0B0D16] font-medium hover:bg-white transition-colors">
+          导出 JSON 备份
+        </button>
+        <label class="flex-1 py-2 rounded-full sanctuary-chip text-center text-[#EAE4EC] cursor-pointer hover:text-white">
+          导入备份恢复
+          <input id="inputImportJson" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+      </div>
+      <p id="backupStatus" class="hidden text-[#EAE4EC] text-center"></p>
+    </div>
+  </div>
+
+  <!-- SLICE 4: COMMEMORATIVE POSTER MODAL -->
+  <div id="posterModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0A0C15]/65 backdrop-blur-[4px]">
+    <div class="sanctuary-glass rounded-2xl p-5 w-full max-w-md space-y-3.5 shadow-2xl text-xs">
+      <div class="flex items-center justify-between gap-2">
+        <div class="font-medium text-sm text-[#F4EFEA] tracking-wide">单日星印快照</div>
+        <button id="btnClosePoster" type="button" class="text-[#B6ADBE] hover:text-white px-1.5 py-0.5">✕</button>
+      </div>
+      <div class="flex items-center gap-1.5" role="group" aria-label="快照版式">
+        <button data-fmt="portrait" type="button" class="poster-fmt-btn flex-1 py-1.5 rounded-full transition-colors font-tech">
+          竖版 1080×1920
+        </button>
+        <button data-fmt="landscape" type="button" class="poster-fmt-btn flex-1 py-1.5 rounded-full transition-colors font-tech">
+          横版 1600×1200
+        </button>
+      </div>
+      <div id="posterPreviewBox" class="rounded-xl overflow-hidden border border-white/10 bg-[#0A0C15] max-h-[54vh] flex items-center justify-center">
+        <img id="posterPreview" alt="单日星印快照预览" class="max-h-[54vh] w-auto max-w-full object-contain" />
+      </div>
+      <label class="flex items-center gap-2 text-[#D6CEDC] cursor-pointer">
+        <input id="chkPosterQuote" type="checkbox" class="rounded accent-[#F4EFEA]" />
+        <span>在海报中附带当日寄语（默认隐去私密正文）</span>
+      </label>
+      <button id="btnDownloadPoster" type="button" class="w-full py-2 rounded-full bg-[#F4EFEA] text-[#0B0D16] font-medium hover:bg-white transition-colors">
+        保存高清 PNG
+      </button>
+    </div>
+  </div>
+
+  <!-- MACRO INSPECTOR CARD -->
+  <div id="horizonCard" class="hidden fixed bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-30 sanctuary-glass rounded-2xl px-3.5 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-3 text-xs w-[calc(100%-24px)] sm:w-auto sm:min-w-[320px] max-w-md shadow-2xl">
+    <div class="flex items-center gap-3 min-w-0">
+      <div id="horSeal" class="w-10 h-10 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center shrink-0"></div>
+      <div class="min-w-0 space-y-0.5">
+        <div class="flex items-center gap-2 whitespace-nowrap">
+          <span id="horTitle" class="text-sm font-medium tracking-[0.12em] text-[#F4EFEA]">—</span>
+          <span id="horRel" class="font-tech text-[#B6ADBE]">今日</span>
+        </div>
+        <div id="horDate" class="font-tech text-[#A89FB2] truncate">—</div>
+        <div id="horEchoPreview" class="hidden text-[#EAE4EC]/90 truncate max-w-[195px] sm:max-w-[240px]"></div>
+      </div>
+    </div>
+    <button id="btnEnterDay" type="button" class="px-3.5 py-1.5 rounded-full bg-[#F4EFEA] text-[#0B0D16] font-medium hover:bg-white transition-colors shrink-0 whitespace-nowrap">
+      贴近此地球日
+    </button>
+  </div>
+
+  <!-- BOTTOM QUIET INTERACTION DOCK -->
+  <footer id="bottomDock" class="fixed bottom-0 inset-x-0 z-30 px-3 sm:px-4 safe-bottom sm:pb-6 flex flex-col items-center pointer-events-none">
+
+    <!-- Close-Up Scale HUD -->
+    <div id="hudDay" class="pointer-events-auto flex flex-col items-center gap-2 w-full max-w-lg">
+
+      <!-- STATE A: DAILY MESSAGE COMPOSER (Only for days alive inside 48h planetary window; 100% local private) -->
+      <div id="composerBox" class="w-full composer-baseline rounded-2xl px-3.5 py-2.5 space-y-2">
+        <div class="flex items-end gap-2.5">
+          <textarea
+            id="msgInput"
+            rows="1"
+            maxlength="600"
+            placeholder="向星印投掷「一句话」光结…"
+            class="flex-1 bg-transparent text-xs sm:text-sm text-[#F4EFEA] placeholder-[#9B91A6]/80 focus:outline-none resize-none leading-relaxed max-h-24 select-text"
+          ></textarea>
+          <button
+            id="btnSend"
+            type="button"
+            disabled
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#F4EFEA] text-[#0B0D16] hover:bg-white disabled:opacity-25 disabled:cursor-not-allowed transition-all shrink-0 whitespace-nowrap"
+          >
+            凝为光结
+          </button>
+        </div>
+
+        <div class="composer-meta flex items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-xs">
+          <span class="text-[#9B91A6] whitespace-nowrap">个人视界 · 仅存本机</span>
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="composerErr" class="hidden text-[#F3B6B6] truncate"></span>
+            <button id="btnRestoreWithdrawn" type="button" class="hidden text-[#D6CEDC] hover:text-white underline underline-offset-4 shrink-0 whitespace-nowrap">已撤回 · 重新编辑</button>
+            <span id="charCue" class="font-tech text-[#9B91A6] shrink-0 whitespace-nowrap">每日一次</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATE B: AFTER SENDING — QUIET RITUAL RECEIPT -->
+      <div id="sentBox" class="hidden w-full sanctuary-glass rounded-2xl px-3.5 py-2.5 shadow-2xl space-y-2">
+        <div class="flex items-center justify-between gap-2.5">
+          <button id="btnReadMsg" type="button" class="flex items-center gap-2 min-w-0 text-left group">
+            <span id="sentDot" class="w-2 h-2 rounded-full shrink-0"></span>
+            <span id="sentPreview" class="font-human text-xs sm:text-sm text-[#F4EFEA] truncate group-hover:underline underline-offset-4"></span>
+          </button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnReplay" type="button" title="重掷飞入动效" class="sanctuary-chip px-2.5 py-1 rounded-full text-xs text-[#D6CEDC] hover:text-white whitespace-nowrap">
+              重掷
+            </button>
+            <button id="btnWithdraw" type="button" title="撤回此地球日光结" class="sanctuary-chip px-2.5 py-1 rounded-full text-xs text-[#B6ADBE] hover:text-[#F3B6B6] whitespace-nowrap">
+              撤回
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-xs">
+          <span class="text-[#9B91A6]">个人视界 · 仅存本机</span>
+          <span id="sentHintPrivate" class="text-[#9B91A6]">点击轨道光结可查看内容</span>
+        </div>
+      </div>
+
+      <!-- STATE C: ARCHIVED PAST DAY (Strictly read-only once 48h planetary sweep completed!) -->
+      <div id="archivedBox" class="hidden w-full sanctuary-glass rounded-2xl px-4 py-2.5 shadow-xl flex items-center justify-between gap-3 text-xs text-[#B6ADBE]">
+        <span>已走完该地球日，归档为静默星印。</span>
+        <button id="btnArchivedToday" type="button" class="text-[#F4EFEA] hover:underline shrink-0">回到当下</button>
+      </div>
+
+    </div>
+
+    <!-- Macro Scale HUD -->
+    <div id="hudHorizon" class="hidden pointer-events-auto flex items-center justify-center gap-2.5 text-xs text-[#C7BECD] sanctuary-glass rounded-full px-4 py-1.5 whitespace-nowrap">
+      <span>拖拽环视 · 滚轮沿时间长河推拉 · 寄语之日自带光结微芒</span>
+      <span class="text-white/20">|</span>
+      <button id="btnRecenter" type="button" class="text-[#F4EFEA] hover:underline">回到当下</button>
+    </div>
+  </footer>
+
+</body>
+</html>
