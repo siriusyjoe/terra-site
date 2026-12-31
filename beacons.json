@@ -1,7 +1,7 @@
 {
   "planet": "TERRA",
   "epochIso": "2026-12-07",
-  "updatedAt": 1798657396192,
+  "updatedAt": 1798745443587,
   "beacons": {
     "2026-12-07": {
       "iso": "2026-12-07",
@@ -221,12 +221,21 @@
     },
     "2026-12-31": {
       "iso": "2026-12-31",
-      "pulseHex": "9379ece21ab2033f",
+      "pulseHex": "19d4c86c9ae16e68",
+      "source": "noaa-swpc",
+      "summary": "NOAA 地磁 Kp 3.2",
+      "solarWindKmS": null,
+      "geomagKp": 3.2,
+      "capturedAt": 1798745443587
+    },
+    "2027-01-01": {
+      "iso": "2027-01-01",
+      "pulseHex": "5e9a3bebd82e3859",
       "source": "local-fallback",
       "summary": "离线模拟脉冲（待连接太阳风信标）",
       "solarWindKmS": null,
       "geomagKp": null,
-      "capturedAt": 1798657396192
+      "capturedAt": 1798745443587
     }
   }
 }
