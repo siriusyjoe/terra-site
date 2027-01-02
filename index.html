@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230B0D16'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%23F4EFEA' stroke-width='2.5' stroke-opacity='0.85'/%3E%3Ccircle cx='44' cy='20' r='3.5' fill='%23F4EFEA'/%3E%3C/svg%3E" />
   <title>地球日·星印</title>
-  <script type="module" crossorigin src="/terra-site/assets/index-D0PXMi4y.js"></script>
-  <link rel="stylesheet" crossorigin href="/terra-site/assets/index-Bt79i68b.css">
+  <script type="module" crossorigin src="/terra-site/assets/index-CjkLfnSj.js"></script>
+  <link rel="stylesheet" crossorigin href="/terra-site/assets/index-Be1R5Brm.css">
 </head>
 <body class="antialiased select-none">
 
@@ -119,6 +119,10 @@
             <span id="popOfferState" class="text-[#C7BECD]">尚未寄出</span>
           </div>
 
+          <button id="btnPopSigilVariant" type="button" class="hidden w-full sanctuary-chip py-1.5 px-3 rounded-full text-[11px] font-tech text-[#D6CEDC] hover:text-white">
+            落笔时星印 · 切换至公共终稿
+          </button>
+
           <!-- Commemorative Snapshot Export -->
           <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
             <button id="btnOpenPoster" type="button" class="sanctuary-chip flex-1 py-1.5 rounded-full text-xs text-[#EAE4EC] hover:text-white">
@@ -161,14 +165,15 @@
         <button id="btnSound" type="button" title="同源谐波泛音" aria-label="同源谐波泛音设置" class="instrument-mark rounded-full w-7 h-7 flex items-center justify-center text-xs text-[#C7BECD] hover:text-white transition-colors">
           ♪
         </button>
-        <div id="soundPopover" class="pop-anim pop-hidden absolute right-0 top-[calc(100%+10px)] w-[264px] sanctuary-glass rounded-2xl p-3.5 text-xs space-y-2.5 z-50 shadow-2xl">
+        <div id="soundPopover" class="pop-anim pop-hidden absolute right-0 top-[calc(100%+10px)] w-[268px] sanctuary-glass rounded-2xl p-3.5 text-xs space-y-2.5 z-50 shadow-2xl">
           <div class="flex items-center justify-between gap-2">
             <span class="font-medium text-[#F4EFEA] tracking-wide">同源谐波泛音</span>
             <button id="btnCloseSoundPop" type="button" aria-label="关闭声音说明" class="text-[#B6ADBE] hover:text-white px-1">✕</button>
           </div>
           <p class="text-[#C7BECD] leading-relaxed">
-            由今日光谱、三维骨相与太阳风/地磁脉动实时合成，零外部音频；在光结落轨与跨时区共振时轻响。
+            由当前星印的光谱与三维骨相在浏览器实时合成数学泛音（非原始太阳风录音）；在光结落轨时轻响。
           </p>
+          <div id="soundSourceNote" class="font-tech text-[11px] text-[#A89FB2] pt-0.5">当前信号源：—</div>
           <div class="pt-2 border-t border-white/10 flex items-center justify-between gap-2">
             <button id="btnToggleSound" type="button" class="sanctuary-chip flex-1 py-1.5 rounded-full text-xs text-[#EAE4EC] hover:text-white">
               声音：已开启
@@ -334,7 +339,12 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/[0.06] text-xs">
           <span class="text-[#9B91A6]">个人视界 · 仅存本机</span>
-          <span id="sentHintPrivate" class="text-[#9B91A6]">点击轨道光结可查看内容</span>
+          <div class="flex items-center gap-2">
+            <button id="btnSigilVariant" type="button" class="hidden font-tech text-[11px] text-[#D6CEDC] hover:text-white underline underline-offset-4">
+              落笔时星印
+            </button>
+            <span id="sentHintPrivate" class="text-[#9B91A6]">点击轨道光结可查看内容</span>
+          </div>
         </div>
       </div>
 
